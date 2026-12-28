@@ -239,15 +239,6 @@
   }
 
   /* ----- about ----- */
-  .about-hero {
-    padding-inline: var(--gutter);
-  }
-
-  .about-hero h1 {
-    font-size: clamp(2.75rem, 11vw, 5rem);
-    line-height: 1;
-  }
-
   .education,
   .certicate {
     padding-inline: var(--gutter);
@@ -346,6 +337,27 @@
   .education-grid > div:last-child:nth-child(odd),
   .certificate-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+  }
+
+  /* about hero: heading, then bio, then the stats in a row */
+  .about-hero {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-hero h1,
+  .about-hero-text,
+  .about-hero-stats {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .about-hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+    align-self: auto;
   }
 
   /* projects page hero */
@@ -534,11 +546,6 @@
 
   .certicate .sub-sect {
     max-width: none;
-  }
-
-  main > section:first-of-type > p {
-    font-size: 15px;
-    margin-bottom: 2.5rem;
   }
 
   /* projects page */

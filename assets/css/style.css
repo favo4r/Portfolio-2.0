@@ -1385,25 +1385,85 @@ form {
     margin-bottom: 2px;
   }
  
+/* ============ ABOUT HERO ============ */
+  .about-hero{
+    max-width: var(--container);
+    margin: 0 auto 4rem;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) 0;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: var(--gutter);
+    row-gap: clamp(2.5rem, 7vw, 6rem);
+  }
+  /* heading spans both columns on one line; stats sit bottom-left, bio on the right.
+     To swap the stats and bio, swap the two grid-column numbers below. */
   .about-hero h1{
-    font-size: 5rem;
-    font-weight: 700;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
     font-family: var(--display-font);
-    
-    text-align: center;
-    line-height: 0.8;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 13vw, 12rem);   /* same size as the home page heading */
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .about-hero-text{ grid-column: 2; grid-row: 2; }
+  .about-hero-stats{
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+  }
+  .about-hero .eyebrow{
+    margin: 0 0 1rem;
+  }
+  .about-bio{
+    margin: 0;
+    font-family: var(--display-font);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--forest-green);
+  }
+  .about-bio span{ color: var(--line); }   /* second sentence is greyed back */
+
+  .about-stat{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem 0 1.5rem;
+    border-bottom: 1px solid var(--bone-deep);
+  }
+  /* the two little indicator dots above each stat */
+  .about-stat::before{
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-bottom: 1.75rem;
+    border-radius: 50%;
+    background: var(--forest-green);
+    box-shadow: 16px 0 0 var(--bone-deep);
+  }
+  .about-stat:nth-child(2)::before{
+    background: var(--bone-deep);
+    box-shadow: 16px 0 0 var(--forest-green);
+  }
+  .about-stat-no{
+    font-family: var(--display-font);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .about-stat-label{
+    font-size: 0.95rem;
+    color: var(--line);
   }
 
-   main > section:first-of-type > p{
-    max-width: 86ch;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #4a4a47;
-    text-align: center;
-    margin: 0 auto 64px;                                                                                  
-  }
-
-  /* ============ CERTIFICATES ============ */
+    /* ============ CERTIFICATES ============ */
   .certicate{ max-width: 1200px; margin: 0 auto 64px; padding: 0 32px; }
   .certicate .eyebrow{
     font-size: 12px;
