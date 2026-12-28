@@ -15,19 +15,30 @@
    ========================================================================== */
 
 
-/* ---------- 1300px and below: give content breathing room ---------- */
-@media (max-width: 1300px) {
-  body {
-    overflow-x: clip;               /* safety net, keeps sticky header working */
-  }
-
+/* ---------- 1360px and below: keep content between the first and last background lines ---------- */
+@media (max-width: 1360px) {
   .section {
     padding-inline: var(--gutter);  /* .section had max-width but no padding */
   }
+}
 
-  /* hero image stays full-bleed even though .section now has padding */
-  .hero-imgs {
-    margin-inline: calc(var(--gutter) * -1);
+
+/* ---------- 1240px and below: these blocks had a fixed 32px side padding,
+   which is narrower than the gap to the first background line on mid-size screens ---------- */
+@media (max-width: 1240px) {
+  .education,
+  .certicate,
+  .page-hero,
+  .projects {
+    padding-inline: var(--gutter);
+  }
+}
+
+
+/* ---------- 1300px and below ---------- */
+@media (max-width: 1300px) {
+  body {
+    overflow-x: clip;               /* safety net, keeps sticky header working */
   }
 
   .process-grid {
@@ -38,11 +49,16 @@
 
 /* ---------- 1100px and below ---------- */
 @media (max-width: 1100px) {
-  /* left:18% + translateX(-50%) pushed the buttons off the left edge */
+  /* left:18% + translateX(-50%) can push the buttons off the left edge on narrower screens */
   .hero-cta {
-    left: var(--gutter);
+    left: 1.25rem;
     transform: none;
     flex-wrap: wrap;
+  }
+
+  /* the contact form's right edge touched the last background line */
+  .contact {
+    padding-right: 1rem;
   }
 }
 
@@ -239,40 +255,9 @@
   }
 
   /* ----- about ----- */
-  .education,
-  .certicate {
-    padding-inline: var(--gutter);
-  }
-
   /* ----- projects page ----- */
-  .page-hero {
-    padding-inline: var(--gutter);
-  }
-
-  .projects {
-    padding-inline: var(--gutter);
-  }
-
   .projects .project-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  /* index.html's card styles (350px fixed height, 600px image) also hit these cards */
-  .projects .project-card > a {
-    display: block;
-    height: auto;
-    padding: 0;
-  }
-
-  .projects .project-card > a > img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .projects .project-card > a > img[src=""] {
-    display: none;
   }
 
   /* ----- planner ----- */
@@ -435,16 +420,9 @@
     min-height: 380px;
   }
 
+  /* hero buttons are hidden on phones */
   .hero-cta {
-    right: var(--gutter);
-    flex-direction: column;
-    gap: 0.75rem;
-    bottom: 1rem;
-  }
-
-  .hero-cta .btn {
-    width: 100%;
-    justify-content: center;
+    display: none;
   }
 
   /* home: intro */

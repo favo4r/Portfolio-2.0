@@ -446,8 +446,13 @@ header {
   left: 18%;
   transform: translateX(-50%);
   display: flex;
-  gap: 20px;
+  gap: 14px;                /* was 20px (70%) */
   z-index: 5;
+}
+
+/* hero buttons at 70% of the normal button size (.btn is 0.95rem, padding/icon scale with it) */
+.hero-cta .btn {
+  font-size: 0.665rem;
 }
 
 .Intro-card {
@@ -1287,18 +1292,14 @@ form {
 }
 
 .process-grid{
-    display: grid;
-    grid-template-rows: repeat(3, 1fr);
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     max-width: 1200px;
     margin: 0 auto 64px;
   }
   .process-card{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     padding: 32px 28px;
@@ -1399,13 +1400,15 @@ form {
     column-gap: var(--gutter);
     row-gap: clamp(2.5rem, 7vw, 6rem);
   }
+  /* heading spans both columns on one line; stats sit bottom-left, bio on the right.
+     To swap the stats and bio, swap the two grid-column numbers below. */
   .about-hero h1{
     grid-column: 1 / -1;
     grid-row: 1;
     margin: 0;
     font-family: var(--display-font);
     font-weight: 700;
-    font-size: 64px;
+    font-size: clamp(2.5rem, 13vw, 12rem);   /* same size as the home page heading */
     line-height: 0.9;
     letter-spacing: -0.04em;
     white-space: nowrap;
@@ -1436,7 +1439,7 @@ form {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 0.625rem 0 0.75rem;
+    padding: 1.25rem 0 1.5rem;
     border-bottom: 1px solid var(--bone-deep);
   }
   /* the two little indicator dots above each stat */
