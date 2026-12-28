@@ -1294,24 +1294,22 @@ form {
 .process-grid{
     display:flex;
     flex-direction: column;
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
     max-width: 1200px;
     margin: 0 auto 64px;
   }
   .process-card{
     display: grid;
     grid-template-columns: 1fr 1.5fr 2fr;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 32px 28px;
+    align-items: start;
+    border-top: 1px solid var(--bone-deep);
+    padding: 48px 0;
   }
   .process-card > span{
     font-size: 13px;
     color: var(--muted);
   }
   .process-card h3{
-    margin: 16px 0 16px 0;
+    margin: 0;
     font-size: 26px;
     font-weight: 800;
   }
