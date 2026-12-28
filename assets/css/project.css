@@ -1,6 +1,7 @@
 .projects{
-    max-width: 100%;
-    
+    max-width: 1300px;          /* same width/padding as .page-hero so everything lines up */
+    margin: 0 auto;
+    padding: 0 32px 64px;
   }
   .project-filter{
     display:flex;
@@ -26,7 +27,7 @@
     border-color: var(--ink);
   }
  .page-hero{
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
     padding: 56px 32px 0;
     display:grid;
@@ -114,6 +115,21 @@
     color: var(--muted);
   }
   .project-card.is-hidden{ display:none; }
+
+  /* the home-page card styles (350px height, 600px image) also match these cards;
+     reset them so each card fits its column and the text is not cut off */
+  .projects .project-card > a{
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+  .projects .project-card > a > img{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .projects .project-card > a > img[src=""]{ display: none; }
  
   @media (max-width: 700px){
     .page-hero{ grid-template-columns: 1fr; }
