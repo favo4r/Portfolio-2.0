@@ -395,7 +395,7 @@ header {
 }
 
 .dark {
-  background-image: url("/assets/images/hero\ image.png");
+  background-image: url("/assets/images/hero image.png");
   z-index: 1;
   opacity: 1;
 }
