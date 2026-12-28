@@ -1297,6 +1297,8 @@ form {
   .process-card{
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     padding: 32px 28px;
