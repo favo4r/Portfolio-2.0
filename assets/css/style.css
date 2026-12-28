@@ -1287,8 +1287,8 @@ form {
 }
 
 .process-grid{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     max-width: 1200px;
