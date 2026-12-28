@@ -49,7 +49,7 @@
   }
   .page-hero .stat{
     flex: 1;
-    padding: 28px 24px;
+    padding: 28px 0;
     display:flex;
     flex-direction: column;
     gap: 10px;
