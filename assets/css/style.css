@@ -1395,15 +1395,13 @@ form {
     column-gap: var(--gutter);
     row-gap: clamp(2.5rem, 7vw, 6rem);
   }
-  /* heading spans both columns on one line; stats sit bottom-left, bio on the right.
-     To swap the stats and bio, swap the two grid-column numbers below. */
   .about-hero h1{
     grid-column: 1 / -1;
     grid-row: 1;
     margin: 0;
     font-family: var(--display-font);
     font-weight: 700;
-    font-size: clamp(2.5rem, 13vw, 12rem);   /* same size as the home page heading */
+    font-size: 64px;
     line-height: 0.9;
     letter-spacing: -0.04em;
     white-space: nowrap;
