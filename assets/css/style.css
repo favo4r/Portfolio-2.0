@@ -1351,7 +1351,7 @@ form {
  
   /* ============ EDUCATION ============ */
   .education{ max-width: 1200px; margin: 0 auto 64px; padding: 0 32px; }
-  .education h2, .certicate h2{
+  .education h2, .certicate h2 .process h2{
     font-size: 40px;
     font-weight: 800;
     margin: 0 0 32px 0;
