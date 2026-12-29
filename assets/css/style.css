@@ -1353,7 +1353,7 @@ form {
   .education{ max-width: 1200px; margin: 0 auto 64px; padding: 0 32px; }
   .education h2, .certicate h2 .process h2{
     font-size: 40px;
-    font-weight: 800;
+    font-weight: 700;
     margin: 0 0 32px 0;
   }
   .education-grid{
@@ -1416,8 +1416,7 @@ form {
     column-gap: 0;
     row-gap: clamp(2.5rem, 7vw, 6rem);
   }
-  /* heading spans every column on one line; stats sit in column 1 (line 1 -> 2),
-     the bio starts at line 3 and runs across columns 3 and 4 */
+  
   .about-hero h1{
     grid-column: 1 / -1;
     grid-row: 1;
@@ -1425,7 +1424,7 @@ form {
     padding-left: var(--line-pad);
     font-family: var(--display-font);
     font-weight: 700;
-    font-size: clamp(2.5rem, 13vw, 12rem);   /* same size as the home page heading */
+    font-size: 75px;   /* same size as the home page heading */
     line-height: 0.9;
     letter-spacing: -0.04em;
     white-space: nowrap;
