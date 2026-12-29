@@ -1291,45 +1291,61 @@ form {
   }
 }
 
-.process-grid{
-    display:flex;
+/* ============ ABOUT: PROCESS ROWS ============
+  The background lines sit at 3.75%, 27.75%, 50.25%, 72.225% and 96.225% of the page width.
+  .process-grid runs from line 1 to line 5 and each card's three columns follow the lines:
+    column 1  line 1 -> line 2   (number)
+    column 2  line 2 -> line 3   (title)
+    column 3  line 3 -> line 5   (3rd + 4th background columns: description + list) */
+  .process-grid{
+    display: flex;                 /* flexbox parent: one card per row */
     flex-direction: column;
-    max-width: 1200px;
-    margin: 0 auto 64px;
+    width: 92.475%;
+    margin: 0 0 4rem 3.75%;
   }
   .process-card{
-    display: grid;
-    grid-template-columns: 1.2fr 1.2fr 2.25fr;
+    display: grid;                 /* grid card: each child sits in its own column */
+    grid-template-columns: 24fr 22.5fr 45.975fr;
     align-items: start;
-    border-top: 1px solid var(--bone-deep);
-    padding: 48px 0;
+    padding: clamp(2.5rem, 4.5vw, 5.5rem) 0;
+    border-top: 1px solid var(--bone-deep);   /* the only border */
   }
   .process-card > span{
-    font-size: 22px;
-    color: var(--text-ink);
+    font-size: clamp(1.25rem, 1.7vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--forest-green);
   }
   .process-card h3{
     margin: 0;
-    font-size: 30px;
+    font-family: var(--display-font);
+    font-size: clamp(1.35rem, 2.1vw, 3.4rem);
     font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .process-card .included{
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.9rem, 1.6vw, 1.9rem);
+    padding: 0 clamp(1rem, 1.5vw, 2rem) 0 clamp(1rem, 1.3vw, 1.75rem);
   }
   .process-card .included p{
-    font-size: 18px;
+    margin: 0 0 clamp(0.5rem, 1.2vw, 1.5rem);
+    font-size: clamp(1.05rem, 1.4vw, 1.75rem);
     line-height: 1.6;
     color: #4a4a47;
-    margin: 0 0 20px 0;
   }
   .process-card .included h4{
-    margin: 0 0 10px 0;
-    font-size: 12px;
+    margin: 0;
+    font-size: clamp(0.75rem, 0.95vw, 1.1rem);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--muted);
   }
   .process-card .included span{
-    display:block;
-    font-size: 13px;
-    padding: 8px 0;
+    display: block;
+    font-size: clamp(0.9rem, 1.05vw, 1.15rem);
+    padding: 0;
   }
   .process-card .included span:empty{ display:none; }
  
@@ -1391,20 +1407,22 @@ form {
  
 /* ============ ABOUT HERO ============ */
   .about-hero{
-    max-width: var(--container);
-    margin: 0 auto 4rem;
-    padding: clamp(3rem, 8vw, 6rem) var(--gutter) 0;
+    --line-pad: clamp(0.5rem, 0.8vw, 1rem);   /* small gap between a line and the text next to it */
+    width: 92.475%;                            /* line 1 -> line 5 */
+    margin: 0 0 4rem 3.75%;
+    padding: clamp(3rem, 8vw, 6rem) 0 0;
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    column-gap: var(--gutter);
+    grid-template-columns: 24fr 22.5fr 45.975fr;   /* columns follow the background lines */
+    column-gap: 0;
     row-gap: clamp(2.5rem, 7vw, 6rem);
   }
-  /* heading spans both columns on one line; stats sit bottom-left, bio on the right.
-     To swap the stats and bio, swap the two grid-column numbers below. */
+  /* heading spans every column on one line; stats sit in column 1 (line 1 -> 2),
+     the bio starts at line 3 and runs across columns 3 and 4 */
   .about-hero h1{
     grid-column: 1 / -1;
     grid-row: 1;
     margin: 0;
+    padding-left: var(--line-pad);
     font-family: var(--display-font);
     font-weight: 700;
     font-size: clamp(2.5rem, 13vw, 12rem);   /* same size as the home page heading */
@@ -1412,9 +1430,14 @@ form {
     letter-spacing: -0.04em;
     white-space: nowrap;
   }
-  .about-hero-text{ grid-column: 2; grid-row: 2; }
+  .about-hero-text{
+    grid-column: 3;
+    grid-row: 2;
+    padding-left: var(--line-pad);
+    padding-right: var(--line-pad);
+  }
   .about-hero-stats{
-    grid-column: 1;
+    grid-column: 1;                /* line 1 -> line 2: the divider lines stop at line 2 */
     grid-row: 2;
     align-self: end;
     display: flex;
@@ -1438,7 +1461,7 @@ form {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 1.25rem 0 1.5rem;
+    padding: 1.25rem 0 1.5rem var(--line-pad);
     border-bottom: 1px solid var(--bone-deep);
   }
   /* the two little indicator dots above each stat */

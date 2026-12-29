@@ -41,9 +41,6 @@
     overflow-x: clip;               /* safety net, keeps sticky header working */
   }
 
-  .process-grid {
-    margin-inline: var(--gutter);
-  }
 }
 
 
@@ -311,14 +308,12 @@
   }
 
   /* about: 3 process cards, 5 education cards, 7 certificates */
-  .process-grid,
   .education-grid,
   .certificate-grid {
     grid-template-columns: 1fr 1fr;
   }
 
   /* avoid a lonely half-width card at the end of the grid */
-  .process-card:last-child:nth-child(odd),
   .education-grid > div:last-child:nth-child(odd),
   .certificate-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
@@ -326,9 +321,10 @@
 
   /* about hero: heading, then bio, then the stats in a row */
   .about-hero {
+    width: auto;
+    margin: 0 var(--gutter) 3rem;
     grid-template-columns: 1fr;
     row-gap: 2rem;
-    margin-bottom: 3rem;
   }
 
   .about-hero h1,
@@ -336,6 +332,8 @@
   .about-hero-stats {
     grid-column: 1;
     grid-row: auto;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .about-hero-stats {
@@ -343,6 +341,48 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 1.5rem;
     align-self: auto;
+  }
+
+  .about-stat {
+    padding-left: 0;
+  }
+
+  /* process cards: 001, then the title, then the description, all stacked */
+  .process-grid {
+    width: auto;
+    margin: 0 var(--gutter) 3rem;
+  }
+
+  .process-card {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+    padding: 2.5rem 0;
+  }
+
+  .process-card > span {
+    font-size: 1.1rem;
+  }
+
+  .process-card h3 {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+  }
+
+  .process-card .included {
+    grid-column: 1;
+    margin-top: 0.5rem;
+    padding: 0;
+  }
+
+  .process-card .included p {
+    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  }
+
+  .process-card .included h4 {
+    font-size: 0.85rem;
+  }
+
+  .process-card .included span {
+    font-size: 1rem;
   }
 
   /* projects page hero */
@@ -378,11 +418,6 @@
 
 /* ---------- 640px and below: phones ---------- */
 @media (max-width: 640px) {
-
-  /* the faint column lines behind the page get in the way of text */
-  main {
-    background-image: none;
-  }
 
   /* header: logo + compact CEO card + menu button on ONE row */
   .logo {
@@ -501,14 +536,14 @@
   }
 
   /* about */
-  .process-grid,
   .education-grid,
   .certificate-grid {
     grid-template-columns: 1fr;
   }
 
-  .process-card {
-    padding: 1.5rem 1.25rem;
+  /* about hero on phones: the two stats go in a single column */
+  .about-hero-stats {
+    grid-template-columns: 1fr;
   }
 
   .education-grid > div {
