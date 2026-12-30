@@ -3,7 +3,7 @@
    Each card has data-category="..." – matching cards show, the rest get .is-hidden */
 (function () {
   var filterBar = document.querySelector(".project-filter");
-  var cards = document.querySelectorAll(".project-card");
+  var cards = document.querySelectorAll(".work-card");
   if (!filterBar || !cards.length) return;
 
   var buttons = filterBar.querySelectorAll("button[data-filter]");
