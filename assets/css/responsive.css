@@ -385,6 +385,121 @@
     font-size: 1rem;
   }
 
+  /* education timeline on tablets and phones: certification and description on top,
+     the slider moves left to right along the bottom, years sit on the background lines */
+  .edu-timeline {
+    height: calc(100svh - var(--header-h, 5rem) + (var(--steps) - 1) * 55svh);
+    margin-bottom: 3rem;
+  }
+
+  .edu-stage {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem var(--gutter) 7.5rem;
+  }
+
+  .edu-heading {
+    position: static;
+    font-size: clamp(2.75rem, 12vw, 4.5rem);
+  }
+
+  .edu-dots {
+    position: static;
+    padding: 0;
+    margin-top: 1.75rem;
+  }
+
+  .edu-items {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    margin-top: 1.25rem;
+  }
+
+  .edu-copy {
+    position: static;
+    padding: 0;
+  }
+
+  .edu-copy h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-copy p {
+    font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+  }
+
+  .edu-meta {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    margin-top: 1.5rem;
+    width: auto;
+  }
+
+  .edu-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-meta-label,
+  .edu-meta-value {
+    justify-self: start;
+    padding: 0;
+  }
+
+  .edu-meta-label {
+    font-size: 0.85rem;
+  }
+
+  .edu-meta-value {
+    font-size: 1.05rem;
+  }
+
+  .edu-line {
+    top: auto;
+    bottom: 4.5rem;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .edu-slider {
+    top: auto;
+    bottom: 4.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    left: max(1.15rem, min(calc(100% - 1.15rem), calc(var(--x, 0.0375) * 100%)));
+    transform: translate(-50%, 50%);
+    box-shadow: 0 0 0 5px rgba(223,216,194,0.12);
+  }
+
+  .edu-slider::after {
+    width: 0.6rem;
+    height: 0.6rem;
+  }
+
+  .edu-years {
+    top: auto;
+    bottom: 1.25rem;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1.75rem;
+    display: block;
+  }
+
+  .edu-years li {
+    position: absolute;
+    left: var(--x, 0);
+    transform: translateX(var(--tx, 0));
+    padding: 0;
+    display: block;
+  }
+
   /* projects page hero */
   .page-hero .hero-text {
     padding: 1.5rem 0 2.5rem;
