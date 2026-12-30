@@ -26,9 +26,7 @@
 /* ---------- 1240px and below: these blocks had a fixed 32px side padding,
    which is narrower than the gap to the first background line on mid-size screens ---------- */
 @media (max-width: 1240px) {
-  .education,
-  .page-hero,
-  .projects{
+  .education{
     padding-inline: var(--gutter);
   }
 }
@@ -248,12 +246,6 @@
   .service-grid {
     padding-bottom: 4rem;
     margin-bottom: 0;
-  }
-
-  /* ----- about ----- */
-  /* ----- projects page ----- */
-  .projects .project-grid {
-    grid-template-columns: 1fr 1fr;
   }
 
   /* ----- planner ----- */
@@ -494,11 +486,6 @@
     display: block;
   }
 
-  /* projects page hero */
-  .page-hero .hero-text {
-    padding: 1.5rem 0 2.5rem;
-  }
-
   /* planner: stack the form and the list */
   .planner-section {
     flex-direction: column;
@@ -661,44 +648,6 @@
     margin-bottom: 1.5rem;
   }
 
-  /* projects page */
-  .page-hero {
-    padding-top: 2rem;
-  }
-
-  .page-hero h1 {
-    margin-bottom: 1.5rem;
-  }
-
-  .page-hero .hero-stats > div:first-child {
-    flex-direction: row;
-  }
-
-  .page-hero .stat {
-    padding: 1rem 0.75rem 1rem 0;
-  }
-
-  .page-hero .stat span:last-child {
-    font-size: 1.75rem;
-  }
-
-  .page-hero .hero-text h3 {
-    font-size: 1.25rem;
-  }
-
-  .projects .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-filter {
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .project-filter button {
-    padding: 0.6rem 1rem;
-  }
-
   /* forms: 16px stops iOS Safari zooming into the field */
   .field input,
   .field textarea,
@@ -794,5 +743,62 @@
 
   .cert-info h3 {
     font-size: 1.1rem;
+  }
+}
+
+
+/* ---------- projects page: tablet + phone ----------
+   hero order: heading, intro text, stats (one per row), filter. One project per row. */
+@media (max-width: 900px) {
+  .projects-hero {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .projects-hero h1 {
+    margin-bottom: 1.75rem;
+  }
+
+  .ph-text {
+    order: 1;
+    grid-column: 1;
+  }
+
+  .ph-stats {
+    order: 2;
+    grid-column: 1;
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+    border-bottom: 0;
+  }
+
+  .ph-stat {
+    border-bottom: 1px solid var(--bone-deep);
+  }
+
+  .project-filter {
+    order: 3;
+    margin-top: 2rem;
+    border-top: 0;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-filter button {
+    padding: 0.45em 0.9em;
+    font-size: 0.8rem;
+  }
+
+  .work-meta h3 {
+    font-size: 1.35rem;
+  }
+
+  .ph-text h3 {
+    font-size: 1.4rem;
   }
 }
