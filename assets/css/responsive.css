@@ -27,9 +27,8 @@
    which is narrower than the gap to the first background line on mid-size screens ---------- */
 @media (max-width: 1240px) {
   .education,
-  .certicate,
   .page-hero,
-  .projects {
+  .projects{
     padding-inline: var(--gutter);
   }
 }
@@ -306,16 +305,10 @@
     font-size: clamp(1rem, 3.6vw, 1.25rem);
     overflow-wrap: anywhere;
   }
-
-  /* about: 3 process cards, 5 education cards, 7 certificates */
-  .education-grid,
-  .certificate-grid {
+  .education-grid{
     grid-template-columns: 1fr 1fr;
   }
-
-  /* avoid a lonely half-width card at the end of the grid */
-  .education-grid > div:last-child:nth-child(odd),
-  .certificate-card:last-child:nth-child(odd) {
+  .education-grid > div:last-child:nth-child(odd){
     grid-column: 1 / -1;
   }
 
@@ -470,16 +463,17 @@
   .edu-slider {
     top: auto;
     bottom: 4.5rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    left: max(1.15rem, min(calc(100% - 1.15rem), calc(var(--x, 0.0375) * 100%)));
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 2px;
+    left: calc(var(--x, 0.0375) * 100%);        /* sits exactly on the background line */
     transform: translate(-50%, 50%);
-    box-shadow: 0 0 0 5px rgba(223,216,194,0.12);
+    box-shadow: 0 0 0 3px rgba(223,216,194,0.12);
   }
 
   .edu-slider::after {
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.45rem;
+    height: 0.45rem;
   }
 
   .edu-years {
@@ -649,10 +643,7 @@
     font-size: 1.75rem;
     margin-right: 0.25rem;
   }
-
-  /* about */
-  .education-grid,
-  .certificate-grid {
+  .education-grid{
     grid-template-columns: 1fr;
   }
 
@@ -665,15 +656,9 @@
     min-height: 0;
     padding: 1.5rem 1.25rem;
   }
-
-  .education h2,
-  .certicate h2 {
+  .education h2{
     font-size: 2rem;
     margin-bottom: 1.5rem;
-  }
-
-  .certicate .sub-sect {
-    max-width: none;
   }
 
   /* projects page */
@@ -756,5 +741,58 @@
   .contact .btn,
   .contact-cta .btn-primary {
     white-space: normal;
+  }
+}
+
+
+/* ---------- certificates: tablet keeps the two columns, just tighter ---------- */
+@media (max-width: 900px) {
+  .certicate {
+    --step: 11px;
+  }
+
+  .certificate-card {
+    grid-template-columns: 34% 1fr auto;
+  }
+}
+
+
+/* ---------- certificates on phones: one list, heading and intro stacked ---------- */
+@media (max-width: 640px) {
+  .certicate {
+    width: auto;
+    margin: 0 var(--gutter) 4rem;
+    padding-top: 4rem;
+  }
+
+  .cert-head {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .certicate h2,
+  .cert-intro {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-card {
+    grid-template-columns: 30% 1fr auto;
+    padding-left: 0;
+    padding-right: 0.25rem;
+    column-gap: 0.75rem;
+  }
+
+  .cert-date {
+    font-size: 0.85rem;
+  }
+
+  .cert-info h3 {
+    font-size: 1.1rem;
   }
 }
