@@ -46,7 +46,7 @@
             <h1>About me</h1>
             <div class="about-hero-text">
                 <p class="eyebrow">Bio</p>
-                <p class="about-bio">I'm a designer and developer who loves creating digital experiences that matter. I use both creative and technical skills to connect good looks with practical function, so the solutions I deliver really make a difference.</p>
+                <p class="about-bio">I'm a passionate designer and developer with a focus on creating meaningful digital experiences. <span>With a background in both design and programming, I bridge the gap between aesthetics and functionality to deliver impactful solutions.</span></p>
             </div>
             <div class="about-hero-stats">
                 <div class="about-stat">
@@ -61,18 +61,17 @@
         </section>
 
         <!-- === PROCESS === -->
-        <section class='process'>
-            <h2>Process</h2>
+        <section>
             <div class="process-grid">
                 <div class="process-card">
                     <span>001</span>
                     <h3>Research</h3>
                     <div class="included">
-                        I explore insights by analyzing information in a structured way and with a clear goal. This helps me find patterns and direction, building a solid base for thoughtful design choices.
+                        <p>Exploring insights through structured analysis and clear intention. Fuel uncovers patterns and direction, creating a grounded foundation that shapes purposeful design decisions.</p>
                         <h4>What’s included</h4>
-                        <span>+ Market discovery & visual mapping</span>
-                        <span>+ Brand positioning review</span>
-                        <span>+ Concept sketches & directions</span>
+                        <span>Market discovery & visual mapping</span>
+                        <span>Brand positioning review</span>
+                        <span>Concept sketches & directions</span>
                     </div>
                 </div>
                 <div class="process-card">
@@ -81,8 +80,8 @@
                     <div class="included">
                         <p>Translating ideas into visual concepts with clarity, balance, and exploration. Fuel moves beyond predictable form, crafting variations that reveal new creative possibilities.</p>
                         <h4>What’s included</h4>
-                        <span>+ Strategy Development</span>
-                        <span>+ Visual style development</span>
+                        <span>Strategy Development</span>
+                        <span>Visual style development</span>
                         <span></span>
                     </div>                   
                 </div>
@@ -92,8 +91,8 @@
                     <div class="included">
                         <p>Translating ideas into visual concepts with clarity, balance, and exploration. Fuel moves beyond predictable form, crafting variations that reveal new creative possibilities.</p>
                         <h4>What’s included</h4>
-                        <span>+ Final design adjustments</span>
-                        <span>+ System consistency check</span>
+                        <span>Strategy Development</span>
+                        <span>Visual style development</span>
                         <span></span>
                     </div>
                 </div>
@@ -101,44 +100,79 @@
         </section>
 
         <!-- === EDUCATION === -->
-        <section class="education"> 
-            <h2>Education</h2>
-            <div class="education-grid">
-                <div class="education-card">
-                    <span>2020</span>
-                    <h3>Design Institute</h3>
-                    <p>Started my tech journey at Basslink Multimedia Institute, where I gained my first Graphic Design Certification</p>
-                    <span class="Institute"><span>Institute</span>Basslink Multimedia Institute</span>
+        <section class="edu-timeline" style="--steps: 5" aria-label="Education timeline">
+            <div class="edu-stage">
+                <h2 class="edu-heading">Education</h2>
+
+                <ol class="edu-years">
+                    <li><button type="button" data-step="0">2020</button></li>
+                    <li><button type="button" data-step="1">2022</button></li>
+                    <li><button type="button" data-step="2">2022</button></li>
+                    <li><button type="button" data-step="3">2024</button></li>
+                    <li><button type="button" data-step="4">2025</button></li>
+                </ol>
+                <div class="edu-line" aria-hidden="true"></div>
+                <div class="edu-slider" aria-hidden="true"></div>
+
+                <div class="edu-dots">
+                    <button type="button" data-step="0" aria-label="Go to Design Institute"></button>
+                    <button type="button" data-step="1" aria-label="Go to Full-Stack Web development"></button>
+                    <button type="button" data-step="2" aria-label="Go to UI/UX design"></button>
+                    <button type="button" data-step="3" aria-label="Go to Creative Tech"></button>
+                    <button type="button" data-step="4" aria-label="Go to Computer Science"></button>
                 </div>
-                <div class="education-card">
-                    <span>2022</span>
-                    <h3>Full-Stack Web development</h3>
-                    <p>My passion for creative tech led me to pursue a web development degree. I started at <em>NIIT Foundations</em>, an international technical school, where I learned HTML, CSS, and JavaScript for frontend development, and PHP and SQL for backend development</p>
-                    <span class="institute"><span>Institute</span>NIIT Foundations</span>                    
-                </div>
-                <div class="education-card">
-                    <span>2022</span>
-                    <h3>UI/UX design</h3>
-                    <p>After completing my web development program, I expanded my skills with a six-month <em>UI/UX</em> course at Google Learn and earned a certification.</p>
-                    <span class="institute"><span>Institute</span>Google</span>                    
-                </div>
-                <div>
-                    <span>2024</span>
-                    <h3>Creative Tech</h3>
-                    <p> Years after, still in the pursuit of grounding and improving my design skills, I pursued a one-year and six-month tech foundations and creative designer track</p>
-                    <span class="Institute"><span>Institute</span>Arifcan Lerdership Xperience (ALX)</span>
-                </div>
-                <div>
-                    <span>2025</span>
-                    <h3>Computer Science</h3>
-                    <p>I began studying Computer Science at Miva Open University to build on my web development experience and better understand how software works. It’s a natural next step for me: I enjoy designing how people interact with technology, and I want to understand the systems behind those experiences.</p>
-                    <span class="Institute"><span>Institute</span>Miva Open University</span>
-                </div>
-                <div>
-                    <span>2025</span>
-                    <h3>IT Support/Networking</h3>
-                    <p>During the first semester of my second year at Miva Open University, I enrolled in a technical course designed to help students build knowledge beyond the classroom. Through the course, I earned additional certifications, including Cisco Networking, IT Support Basics, and GitHub Foundations, and developed skills relevant to entry-level IT support roles.</p>
-                    <span class="Institute"><span>Institute</span>Miva Open University</span>
+
+                <div class="edu-items">
+                    <article class="edu-item is-active" data-step="0">
+                        <div class="edu-copy">
+                            <h3>Design Institute</h3>
+                            <p>Started off my tech journey at Basslink Multimedia Institute, where i gained my first Graphic Design Certification</p>
+                        </div>
+                        <div class="edu-meta">
+                            <span class="edu-meta-label">Institute</span>
+                            <span class="edu-meta-value">Basslink Multimedia Institute</span>
+                        </div>
+                    </article>
+                    <article class="edu-item" data-step="1">
+                        <div class="edu-copy">
+                            <h3>Full-Stack Web development</h3>
+                            <p>My passion for creative tech lead me to pursue a web development degree, started off at <em>NIIT Foundations</em>, an international technical school, where i was taught HTML, CSS, &amp; JAVASCRIPT for frontend development, PHP &amp; SQL for backend development</p>
+                        </div>
+                        <div class="edu-meta">
+                            <span class="edu-meta-label">Institute</span>
+                            <span class="edu-meta-value">NIIT Foundations</span>
+                        </div>
+                    </article>
+                    <article class="edu-item" data-step="2">
+                        <div class="edu-copy">
+                            <h3>UI/UX design</h3>
+                            <p>My passion for creative tech lead me to pursue a web development degree, started off at <em>NIIT Foundations</em>, an international technical school, where i was taught HTML, CSS, &amp; JAVASCRIPT for frontend development, PHP &amp; SQL for backend development</p>
+                        </div>
+                        <div class="edu-meta">
+                            <span class="edu-meta-label">Institute</span>
+                            <span class="edu-meta-value">Google</span>
+                        </div>
+                    </article>
+                    <article class="edu-item" data-step="3">
+                        <div class="edu-copy">
+                            <h3>Creative Tech</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis amet tempora repellat expedita molestiae! Rerum quod exercitationem commodi laboriosam quibusdam.</p>
+                        </div>
+                        <div class="edu-meta">
+                            <span class="edu-meta-label">Institute</span>
+                            <span class="edu-meta-value">Arifcan Lerdership Xperience (ALX)</span>
+                        </div>
+                    </article>
+                    <article class="edu-item" data-step="4">
+                        <div class="edu-copy">
+                            <h3>Computer Science</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis amet tempora repellat expedita molestiae! Rerum quod exercitationem commodi laboriosam quibusdam.</p>
+                        </div>
+                        <div class="edu-meta">
+                            <span class="edu-meta-label">Institute</span>
+                            <span class="edu-meta-value">Miva Open University</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -151,12 +185,12 @@
             <div class="certificate-grid">
                 <div class="certificate-card">
                     <span>January 2020</span>
-                    <h3>Certicate in Graphic Design & Branding</h3>
+                    <h3>Diploma Graphic Design & Branding</h3>
                     <p>Basslinks Multimedia</p>
                 </div>
                 <div class="certificate-card">
                     <span>December 2022</span>
-                    <h3>Certicate in web Development</h3>
+                    <h3>Diploma web Development</h3>
                     <p>NIIT Foundations</p>
                 </div>
                 <div class="certificate-card">
@@ -166,28 +200,23 @@
                 </div>
                 <div class="certificate-card">
                     <span>June 2023</span>
-                    <h3>ALX Tech Foundations Certication</h3>
+                    <h3>ALX Tech Foundations</h3>
                     <p>African leadrship Xperience (ALX)</p>
                 </div>
                 <div class="certificate-card">
                     <span>May 2023</span>
-                    <h3>AI Career Essentials Certication</h3>
+                    <h3>AI Career Essentials</h3>
                     <p>African leadrship Xperience (ALX)</p>
                 </div>
                 <div class="certificate-card">
-                    <span>January 2024</span>
+                    <span>January 2023</span>
+                    <h3>Virtual Assistance</h3>
+                    <p>African leadrship Xperience (ALX)</p>
+                </div>
+                <div class="certificate-card">
+                    <span>January 202</span>
                     <h3>Graphic Design</h3>
                     <p>African leadrship Xperience (ALX)</p>
-                </div>
-                <div class="certificate-card">
-                    <span>January 2025</span>
-                    <h3>IT Support</h3>
-                    <p>Cisco Networking Academy</p>
-                </div>
-                <div class="certificate-card">
-                    <span>January 2025</span>
-                    <h3>Github Foundations</h3>
-                    <p>Github/Datacamp</p>
                 </div>
             </div>
          </section>
@@ -267,5 +296,6 @@
         </div>
     </footer> 
     <script src="assets/java/nav.js"></script>
+    <script src="assets/java/education.js"></script>
 </body>
 </html>
