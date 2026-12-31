@@ -43,12 +43,6 @@
 
 /* ---------- 1100px and below ---------- */
 @media (max-width: 1100px) {
-  /* left:18% + translateX(-50%) can push the buttons off the left edge on narrower screens */
-  .hero-cta {
-    left: 1.25rem;
-    transform: none;
-    flex-wrap: wrap;
-  }
 
   /* the contact form's right edge touched the last background line */
   .contact {
@@ -121,21 +115,6 @@
 /* ---------- 1024px and below: tablet ---------- */
 @media (max-width: 1024px) {
 
-  /* ----- home: hero ----- */
-  .hero-texts {
-    padding-top: 4rem;
-    gap: 1.5rem;
-  }
-
-  .hero-paragraph p {
-    margin-top: 2rem;
-    font-size: 0.9rem;
-  }
-
-  .hero-imgs {
-    height: min(100svh, 720px);
-  }
-
   /* ----- home: intro ----- */
   .Intro-card {
     flex-direction: column;
@@ -146,11 +125,6 @@
 
   .Intro .quote {
     margin-left: 1rem;
-  }
-
-  /* ----- home: project list (turns the 3-column hover card into a stacked card) ----- */
-  .Projects > .section > h2 {
-    font-size: clamp(3rem, 12vw, 6.5rem);
   }
 
   .Projects .project-grid {
@@ -168,15 +142,6 @@
     height: auto;
     gap: 1rem 1rem;
     padding: 1.5rem 0;
-  }
-
-  .project-card > a > img {
-    grid-area: img;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    justify-self: stretch;
   }
 
   .project-content {
@@ -496,19 +461,6 @@
     width: 100%;
     padding-inline: 0;
   }
-
-  /* home: hero text */
-  .hero-texts {
-    flex-direction: column;
-  }
-
-  .hero-paragraph p br {
-    display: none;           /* forced line breaks look broken on narrow screens */
-  }
-
-  .hero-paragraph p {
-    max-width: 60ch;
-  }
 }
 
 
@@ -541,21 +493,6 @@
     width: 1rem;
   }
 
-  /* home: hero */
-  .hero-texts {
-    padding-top: 2.5rem;
-  }
-
-  .hero-imgs {
-    height: min(75svh, 560px);
-    min-height: 380px;
-  }
-
-  /* hero buttons are hidden on phones */
-  .hero-cta {
-    display: none;
-  }
-
   /* home: intro */
   .Intro-card {
     padding-top: 3rem;
@@ -573,15 +510,6 @@
 
   .Intro .quote blockquote {
     max-width: none;
-  }
-
-  .intro-stat {
-    margin: 2rem 0 0;
-    gap: 1.5rem 2.5rem;
-  }
-
-  .intro-stat .stat-no {
-    font-size: 1.9rem;
   }
 
   /* home: projects */
@@ -681,10 +609,6 @@
 @media (max-width: 400px) {
   .logo {
     width: 4.75rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(3rem, 18vw, 4.5rem);
   }
 
   .contact .btn,
@@ -800,5 +724,66 @@
 
   .ph-text h3 {
     font-size: 1.4rem;
+  }
+}
+
+
+/* ---------- home page: tablet + phone ---------- */
+@media (max-width: 1024px) {
+  .Projects > .line-wrap > h2 {
+    font-size: clamp(3rem, 12vw, 6.5rem);
+  }
+
+  /* project cards stack: the image wrapper takes the old image's place */
+  .project-img {
+    grid-area: img;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 900px) {
+  /* heading first, paragraph underneath */
+  .hero-texts {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .hero-intro,
+  .hero-paragraph {
+    grid-column: 1;
+  }
+
+  .hero-paragraph p {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-texts {
+    padding-top: 2.5rem;
+  }
+
+  /* the call-to-action buttons are hidden on phones */
+  .hero-cta {
+    display: none;
+  }
+
+  /* intro stats: one per row, lines between them */
+  .intro-stat {
+    width: auto;
+    grid-template-columns: 1fr;
+    border-bottom: 0;
+  }
+
+  .intro-stat .stat {
+    min-height: 8.5rem;
+    border-bottom: 1px solid var(--bone-deep);
+  }
+}
+
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: clamp(3rem, 18vw, 4.5rem);
   }
 }

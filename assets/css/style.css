@@ -374,26 +374,6 @@ header {
     }
 }
 
-.hero {
-  position: relative;
-  text-align: left;
-}
-
-.hero-imgs {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-
-}
-
-.hero-image {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  transition: opacity 0.2s ease;
-}
-
 .dark {
   background-image: url("../images/hero image.png");
   z-index: 1;
@@ -404,55 +384,6 @@ header {
   background-image: url("../images/hero-image.png");
   z-index: 2;
   opacity: 0;
-}
-
-.hero h1 {
-  font-size: clamp(3.5rem, 13vw, 12rem);
-  font-weight: 700;
-  font-family: var(--display-font);
-  margin: 0;
-  line-height: 0.8;
-}
-
-.hero h6 {
-  margin-bottom: 0;
-  margin-left: 0.8rem;
-  color: var(--line);
-}
-
-.hero p {
-  font-size: 0.75rem;
-  max-width: 82ch;
-  margin-bottom: 0;
-  font-weight: bold;
-  margin-top: 7rem;
-  font-family: var(--body-font);
-  color: var(--line);
-  border-bottom: var(--bone-deep) solid 1px;
-}
-
-.hero-texts {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding-top: 8rem;
-  padding-bottom: 2rem;
-}
-
-.hero-cta {
-  position: absolute;
-  bottom: 20px;
-  left: 18%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 14px;                /* was 20px (70%) */
-  z-index: 5;
-}
-
-/* hero buttons at 70% of the normal button size (.btn is 0.95rem, padding/icon scale with it) */
-.hero-cta .btn {
-  font-size: 0.665rem;
 }
 
 .Intro-card {
@@ -521,27 +452,6 @@ header {
   flex-direction: column;
 }
 
-.intro-stat {
-  display: flex;
-  margin-left: 15px;
-  margin-top: 40px;
-  font-family: var(--display-font);
-  gap: clamp(2rem, 6vw, 5rem);
-  flex-wrap: wrap;
-}
-
-.intro-stat .stat-no {
-  font-size: 2.2rem;
-}
-
-.Projects>.section>h2 {
-  display: block;
-  font-family: var(--display-font);
-  font-size: 6.5rem;
-  font-weight: 700;
-  justify-self: center;
-}
-
 .project-grid {
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -573,13 +483,6 @@ header {
   padding-top: 60px;
   position: relative;
   width: 100%;
-}
-
-.project-card>a>img {
-  width: 600px;
-  object-fit: cover;
-  justify-self: center;
-  height: 350px;
 }
 
 .project-meta {
@@ -1537,13 +1440,6 @@ form {
   .education-grid{
         grid-template-columns: 1fr;
     }
-    .hero-cta {
-        flex-direction: column;
-    }
-    .hero-cta .btn {
-        width: 100%;
-        justify-content: center;
-    }
     .contact-details {
         flex-direction: column;
         align-items: flex-start;
@@ -1836,7 +1732,7 @@ form {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(var(--count) * var(--step));
+  width: calc(var(--count) * var(--step) - 2px);
   height: var(--dot);
   background: radial-gradient(circle at calc(var(--dot) / 2) 50%, rgba(94,108,91,0.5) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2 + 0.5px)) 0 0 / var(--step) 100% repeat-x;
 }
@@ -1894,4 +1790,185 @@ form {
 .cert-link:focus-visible::after{
   outline: 2px solid var(--forest-green);
   outline-offset: -2px;
+}
+
+/* ============ HOME PAGE: aligned to the background lines ============
+  Background lines: 3.75% | 27.75% | 50.25% | 72.225% | 96.225% of the page width.
+  .line-wrap runs from line 1 to line 5, so anything inside it never crosses the outer lines. */
+.line-wrap{
+  --hero-pad: clamp(0.5rem, 0.8vw, 1rem);      /* small gap between a line and the text next to it */
+  --dot: 6px;
+  --step: clamp(11px, 1.1vw, 17px);
+  width: 92.475%;
+  margin-left: 3.75%;
+}
+
+/* ---------- hero text: heading from line 1, paragraph starts at line 4 ---------- */
+.hero{
+  --hero-h: 90svh;                             /* final height of the image (was 100vh, now 10% shorter) */
+  position: relative;
+  text-align: left;
+}
+.hero-texts{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 24fr 22.5fr 21.975fr 24fr;     /* the four background columns */
+  align-items: end;
+  padding: clamp(4rem, 9vw, 9rem) 0 1.25rem;
+}
+.hero-intro{ grid-column: 1 / 4; }
+.hero h6{
+  margin: 0 0 0.25rem;
+  padding-left: var(--hero-pad);
+  color: var(--line);
+}
+.hero h1{
+  margin: 0;
+  padding-left: var(--hero-pad);
+  font-family: var(--display-font);
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  font-weight: 700;
+  line-height: 0.8;
+}
+.hero-paragraph{ grid-column: 4; }          /* starts on line 4, its border runs line 4 -> line 5 */
+.hero-paragraph p{
+  margin: 0;
+  padding: 0 var(--hero-pad) 0.75rem;
+  font-family: var(--body-font);
+  font-size: clamp(0.7rem, 0.85vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--line);
+  border-bottom: 1px solid var(--bone-deep);
+}
+
+/* ---------- hero image: line 1 -> line 5 ---------- */
+.hero-imgs-track{
+  position: relative;
+  height: var(--hero-h);                       /* javascript.js resizes this for the scroll effect */
+}
+.hero-imgs-probe{
+  position: absolute;
+  width: 0;
+  height: var(--hero-h);
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-imgs{
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: 3;                                  /* sits above the heading while it grows */
+}
+.hero-image{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hero-full, 100%);              /* full-size photo, the window reveals it from the bottom up */
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.2s ease;
+}
+/* call-to-action buttons: same left edge as the FAVOUR heading */
+.hero-cta{
+  position: absolute;
+  left: var(--hero-pad);
+  bottom: 1.25rem;
+  display: flex;
+  gap: 14px;                                   /* 70% of the old 20px */
+  z-index: 5;
+}
+.hero-cta .btn{
+  font-size: 0.665rem;                         /* buttons at 70% of the normal size */
+}
+
+/* ---------- intro stats: one per background column, lines above and below ---------- */
+.intro-stat{
+  width: calc(68.475 / 92.475 * 100%);         /* line 1 -> line 4 */
+  display: grid;
+  grid-template-columns: 24fr 22.5fr 21.975fr;
+  margin-top: clamp(2.5rem, 5vw, 6rem);
+  font-family: var(--display-font);
+  border-top: 1px solid var(--bone-deep);
+  border-bottom: 1px solid var(--bone-deep);
+}
+.intro-stat .stat{
+  position: relative;
+  min-height: clamp(11rem, 12vw, 15rem);
+  justify-content: flex-end;
+  padding: 0 0 clamp(1rem, 1.3vw, 1.5rem) var(--hero-pad);
+}
+.intro-stat .stat::before{
+  content: "";
+  position: absolute;
+  top: clamp(0.75rem, 0.9vw, 1.1rem);
+  left: var(--hero-pad);
+  width: calc(var(--count) * var(--step) - 2px);
+  height: var(--dot);
+  background: radial-gradient(circle at calc(var(--dot) / 2) 50%, rgba(94,108,91,0.5) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2 + 0.5px)) 0 0 / var(--step) 100% repeat-x;
+}
+.intro-stat .stat::after{
+  content: "";
+  position: absolute;
+  top: clamp(0.75rem, 0.9vw, 1.1rem);
+  left: calc(var(--hero-pad) + (var(--i) - 1) * var(--step));
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--forest-green);
+}
+.intro-stat .stat-no{
+  font-size: clamp(1.9rem, 2.4vw, 3rem);
+  line-height: 1;
+}
+.intro-stat .stat-label{
+  margin-top: 0.3rem;
+  font-family: var(--body-font);
+  font-size: clamp(0.8rem, 0.95vw, 1.1rem);
+  font-weight: 500;
+  color: var(--line);
+}
+
+/* ---------- projects: image centred across columns 2 + 3 ---------- */
+.Projects > .line-wrap > h2{
+  display: block;
+  font-family: var(--display-font);
+  font-size: 6.5rem;
+  font-weight: 700;
+  justify-self: center;
+}
+.project-card a{
+  grid-template-columns: 24fr 44.475fr 24fr;   /* title | image (line 2 -> line 4, centred on the page) | details */
+}
+.project-img{
+  height: 350px;
+  overflow: hidden;                            /* clips the zoom */
+}
+.project-img img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* title and details keep a small gap from the outer lines */
+.content-title,
+.cta{ left: var(--hero-pad); }
+.meta-icon,
+.meta-text{ right: var(--hero-pad); }
+
+/* zoom-out on hover: the photo starts slightly zoomed in and settles to full size.
+   Only on devices that can hover, and only in the 3-column desktop layout. */
+@media (hover: hover) and (min-width: 1025px) {
+  .project-img img{
+    transform: scale(1.18);
+    transition: transform 0.9s var(--ease);
+  }
+  .project-card:hover .project-img img{
+    transform: scale(1);
+  }
 }

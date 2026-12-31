@@ -54,7 +54,7 @@
   position: absolute;
   top: 0;
   left: var(--pj-pad);
-  width: calc(var(--count) * var(--step));
+  width: calc(var(--count) * var(--step) - 2px);
   height: var(--dot);
   background: radial-gradient(circle at calc(var(--dot) / 2) 50%, rgba(94,108,91,0.5) calc(var(--dot) / 2 - 0.5px), transparent calc(var(--dot) / 2 + 0.5px)) 0 0 / var(--step) 100% repeat-x;
 }
