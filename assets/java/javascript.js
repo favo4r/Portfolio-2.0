@@ -1,4 +1,4 @@
-/* Home page hero: scroll effect.
+/* Home page hero: scroll effect (tablet and desktop; phones show the plain image).
 
    - The photo window is pinned to the bottom of the screen. As you scroll down from the
      top, the window grows UPWARD over the FAVOUR heading, and the image fades from the
@@ -22,11 +22,31 @@ const GROW_SPEED = 1.6;
     if (!track || !win || !probe || !texts) return;
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var phone = window.matchMedia("(max-width: 640px)");   // no scroll effect on phones
+    var header = document.querySelector("header");
     var brightReady = false;
     var ticking = false;
     var m = null;   // measurements
 
+    function setHeaderVar() {
+        // phones size the hero to "the screen minus the header", so CSS needs the header height
+        if (header) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    }
+
+    function teardown() {
+        // remove everything the effect set, so the CSS layout takes over
+        m = null;
+        track.style.height = "";
+        track.style.removeProperty("--hero-full");
+        win.style.height = "";
+        win.style.transform = "";
+        if (bright) bright.style.opacity = "";
+        document.querySelector(".hero").classList.remove("hero-fx");
+    }
+
     function measure() {
+        setHeaderVar();
+        if (phone.matches) { teardown(); return; }
         var vh = window.innerHeight;
         var trackTop = track.getBoundingClientRect().top + window.scrollY;   // page position of the image's top edge at scroll 0
         var full = probe.offsetHeight;                                        // final height (set in CSS as --hero-h)
@@ -71,7 +91,10 @@ const GROW_SPEED = 1.6;
         }
     }
 
+    setHeaderVar();
+    window.addEventListener("resize", setHeaderVar);
     if (reduceMotion) return;     // visitors who asked for less motion keep the plain hero
+    phone.addEventListener("change", remeasure);
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", remeasure);
