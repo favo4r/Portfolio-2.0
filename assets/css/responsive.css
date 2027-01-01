@@ -469,7 +469,7 @@
 
   /* header: logo + compact CEO card + menu button on ONE row */
   .logo {
-    width: 5.5rem;
+    width: 4.5rem;
   }
 
   .ceo-card-details {
@@ -608,7 +608,7 @@
 /* ---------- 400px and below: small phones ---------- */
 @media (max-width: 400px) {
   .logo {
-    width: 4.75rem;
+    width: 4rem;
   }
 
   .contact .btn,
@@ -766,6 +766,41 @@
 
   /* the call-to-action buttons are hidden on phones */
   .hero-cta {
+    display: none;
+  }
+
+  /* phones: no scroll effect. The whole hero fits the screen: heading on top,
+     the image fills the width (line 1 -> line 5) and the rest of the height */
+  .hero .line-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-h, 5rem));
+  }
+
+  .hero-texts {
+    flex: none;
+  }
+
+  .hero-imgs-track {
+    flex: 1;
+    height: auto;
+    min-height: 16rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-imgs {
+    inset: 0;
+    height: auto;
+    transform: none;
+  }
+
+  .hero-image {
+    top: 0;
+    bottom: 0;
+    height: auto;
+  }
+
+  .hero .bright {
     display: none;
   }
 

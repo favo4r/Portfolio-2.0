@@ -1972,3 +1972,34 @@ form {
     transform: scale(1);
   }
 }
+
+
+/* ============ HOME: corrections ============ */
+/* the photo is anchored to the TOP of the growing window, so the upper part of the picture
+   (your face) shows first and the rest is revealed as you scroll */
+.hero-image{
+  top: 0;
+  bottom: auto;
+}
+
+/* large letters have a built-in side gap; pull the heading back so the F lines up with
+   "HELLO, I'M" and the buttons */
+.hero h1{
+  margin-left: -0.075em;
+}
+
+/* project details: the form-field style was drawing a line under "project Field" */
+.meta-text .field{
+  border-bottom: 0;
+}
+
+/* smaller logo and nav links (the CEO card is unchanged) */
+.logo{
+  width: 5.25rem;
+}
+.nav-links ul{
+  gap: 1.6rem;
+}
+.nav-links a{
+  font-size: 0.95rem;
+}
