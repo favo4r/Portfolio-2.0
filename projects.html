@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400..700&family=Montserrat:wght@400..800&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/project.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/ICON.png">
+    <script src="assets/java/contact.js" defer></script>
+    <script src="assets/java/projects.js" defer></script>
 </head>
 <body>
     <!--===Header/Navba===r-->
     <header class="header">
-        <img class="logo" src="assets/images/favor.png" alt="Logo">
+        <img class="logo" src="assets/images/logo.webp" width="340" height="81" alt="Favor logo">
         <nav class="nav-links" id="site-nav">
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -22,7 +28,7 @@
         </nav>
         <div>
             <a href="contact.html" class="ceo-card-btn">
-                <img class="ceo-img" src="assets/images/quote-img.jpeg" alt="CEO Image">
+                <img class="ceo-img" src="assets/images/ceo.webp" width="200" height="200" alt="Favour Okeke">
                 <div class="ceo-card-details">
                     <h6>Meet The CEO</h6>
                     <p>Favour Okeke</p>
@@ -85,7 +91,7 @@
             <div class="work-grid">
                 <article class="work-card" data-category="creative-design">
                     <div class="work-media">
-                        <img src="assets/images/coremed card mockup.png" alt="">
+                        <img src="assets/images/project-coremed-card.webp" width="1600" height="1200" alt="CoreMed Diagnostics branding" loading="lazy" decoding="async">
                     </div>
                     <div class="work-meta">
                         <div class="work-text">
@@ -97,7 +103,7 @@
                 </article>
                 <article class="work-card" data-category="web-dev">
                     <div class="work-media">
-                        <img src="assets/images/designme_primary_logo.png" alt="">
+                        <img src="assets/images/project-designme-logo.webp" width="1200" height="1200" alt="Project 2" loading="lazy" decoding="async">
                     </div>
                     <div class="work-meta">
                         <div class="work-text">
@@ -109,7 +115,7 @@
                 </article>
                 <article class="work-card" data-category="school-project">
                     <div class="work-media">
-                        <img src="assets/images/Business Card (EU).png" alt="">
+                        <img src="assets/images/project-business-card.webp" width="1600" height="1200" alt="JetQuik Logistics business cards" loading="lazy" decoding="async">
                     </div>
                     <div class="work-meta">
                         <div class="work-text">
@@ -121,7 +127,7 @@
                 </article>
                 <article class="work-card" data-category="ui-ux">
                     <div class="work-media">
-                        <img src="assets/images/Free Door Hanger Mockup.png" alt="">
+                        <img src="assets/images/project-door-hanger.webp" width="1600" height="1244" alt="Nostram Hotel door hanger" loading="lazy" decoding="async">
                     </div>
                     <div class="work-meta">
                         <div class="work-text">
@@ -170,26 +176,29 @@
             <div class="col col-form">
                 <h3 class="headline">Get in touch and let&rsquo;s create a solution that drives results.</h3>
         
-                <form action="">
+                <form class="contact-form" action="" method="post" novalidate>
                     <div class="field">
                         <label for="name">Name*</label>
-                        <input type="text" name="Name" id="name">
+                        <input type="text" name="name" id="name" autocomplete="name" required>
                     </div>
                     <div class="field">
                         <label for="email">Email*</label>
-                        <input type="text" name="email" id="email">
+                        <input type="email" name="email" id="email" autocomplete="email" required>
                     </div>
                     <div class="field message">
                         <label for="message">Message*</label>
-                        <textarea name="message" id="message" rows="2"></textarea>
+                        <textarea name="message" id="message" rows="2" required></textarea>
                         <span class="arrow">&#8594;</span>
                     </div>
+                    <div class="field-hp" aria-hidden="true">
+                        <label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                    <div class="contact-cta">
+                        <button type="submit" class="btn btn-primary">Start Your Project</button>
+                    </div>
                 </form>
-                <div class="contact-cta">
-                    <a href="" class="btn btn-primary">Start Your Project</a>
-                </div>
-        
-        
+
         
             </div>
         </section>
@@ -198,15 +207,14 @@
     <!-- === FOOTER ==== -->
     <footer class="footer">
         <div class="footer-content">
-          <img class="footer-logo" src="assets/images/Favor_logo.png" alt="">   
-          <div class="footer-links">
-            <a href=""><img src="assets/icons/link-2.svg" alt=""></a>
-            <a href="#">Legal</a>
-            <a href="#">Privacy Policy</a>
-          </div>   
+            <img class="footer-logo" src="assets/images/footer-logo.webp" width="440" height="55" alt="Favor" loading="lazy" decoding="async">
+            <div class="footer-links">
+                <a href="https://heylink.me/faveokeke26/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="Favour's links page"><img src="assets/icons/link-2.svg" alt=""></a>
+                <a href="legal.html">Legal</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+            </div>
         </div>
     </footer>
     <script src="assets/java/nav.js"></script>
-    <script src="assets/java/projects.js"></script>
 </body>
 </html>
