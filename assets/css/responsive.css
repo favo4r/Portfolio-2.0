@@ -1,57 +1,23 @@
-/* ==========================================================================
-   responsive.css
-   Load this LAST on every page (after style.css, planner.css, project.css).
-   Everything is inside media queries, so the desktop layout (above 1300px)
-   is not changed at all.
-
-   Breakpoints
-     1300px  content gets side padding (.section had none)
-     1100px  hero buttons stop being positioned from the left 18%
-     1024px  tablet  – stacked project cards, 2-col grids
-      1000px mobile navigation (hamburger)
-       900px stack two-column blocks (contact, intro, planner...)
-       640px phone
-       400px small phones
-   ========================================================================== */
-
-
-/* ---------- 1360px and below: keep content between the first and last background lines ---------- */
 @media (max-width: 1360px) {
   .section {
-    padding-inline: var(--gutter);  /* .section had max-width but no padding */
-  }
-}
-
-
-/* ---------- 1240px and below: these blocks had a fixed 32px side padding,
-   which is narrower than the gap to the first background line on mid-size screens ---------- */
-@media (max-width: 1240px) {
-  .education{
     padding-inline: var(--gutter);
   }
 }
 
-
-/* ---------- 1300px and below ---------- */
 @media (max-width: 1300px) {
   body {
-    overflow-x: clip;               /* safety net, keeps sticky header working */
+    overflow-x: clip;
   }
 
 }
 
-
-/* ---------- 1100px and below ---------- */
 @media (max-width: 1100px) {
 
-  /* the contact form's right edge touched the last background line */
   .contact {
     padding-right: 1rem;
   }
 }
 
-
-/* ---------- 1000px and below: hamburger navigation ---------- */
 @media (max-width: 1000px) {
   .header {
     flex-wrap: wrap;
@@ -89,7 +55,6 @@
     border-bottom-color: var(--line);
   }
 
-  /* push CEO card + menu button to the right, logo stays left */
   .header > .logo,
   .header > div.logo {
     margin-right: auto;
@@ -111,11 +76,8 @@
   }
 }
 
-
-/* ---------- 1024px and below: tablet ---------- */
 @media (max-width: 1024px) {
 
-  /* ----- home: intro ----- */
   .Intro-card {
     flex-direction: column;
     align-items: flex-start;
@@ -162,10 +124,9 @@
   }
 
   .cta {
-    display: none;          /* the whole card is already a link */
+    display: none;
   }
 
-  /* the details were hover-only – show them all the time on touch/tablet */
   .project-meta {
     display: contents;
   }
@@ -192,7 +153,6 @@
     margin: 0;
   }
 
-  /* ----- home: skills ----- */
   .skill-intro {
     flex-direction: column;
     gap: 1rem;
@@ -213,17 +173,10 @@
     margin-bottom: 0;
   }
 
-  /* ----- planner ----- */
-  .planner-title {
-    margin-left: var(--gutter);
-  }
 }
 
-
-/* ---------- 900px and below: stack two-column blocks ---------- */
 @media (max-width: 900px) {
 
-  /* contact block (home, about, projects, contact pages) */
   .contact {
     flex-direction: column;
     margin: 0 auto;
@@ -262,14 +215,7 @@
     font-size: clamp(1rem, 3.6vw, 1.25rem);
     overflow-wrap: anywhere;
   }
-  .education-grid{
-    grid-template-columns: 1fr 1fr;
-  }
-  .education-grid > div:last-child:nth-child(odd){
-    grid-column: 1 / -1;
-  }
 
-  /* about hero: heading, then bio, then the stats in a row */
   .about-hero {
     width: auto;
     margin: 0 var(--gutter) 3rem;
@@ -297,7 +243,6 @@
     padding-left: 0;
   }
 
-  /* process cards: 001, then the title, then the description, all stacked */
   .process-grid {
     width: auto;
     margin: 0 var(--gutter) 3rem;
@@ -335,8 +280,6 @@
     font-size: 1rem;
   }
 
-  /* education timeline on tablets and phones: certification and description on top,
-     the slider moves left to right along the bottom, years sit on the background lines */
   .edu-timeline {
     height: calc(100svh - var(--header-h, 5rem) + (var(--steps) - 1) * 55svh);
     margin-bottom: 3rem;
@@ -423,7 +366,7 @@
     width: 1.5rem;
     height: 1.5rem;
     border-width: 2px;
-    left: calc(var(--x, 0.0375) * 100%);        /* sits exactly on the background line */
+    left: calc(var(--x, 0.0375) * 100%);
     transform: translate(-50%, 50%);
     box-shadow: 0 0 0 3px rgba(223,216,194,0.12);
   }
@@ -451,23 +394,10 @@
     display: block;
   }
 
-  /* planner: stack the form and the list */
-  .planner-section {
-    flex-direction: column;
-    padding-inline: var(--gutter);
-  }
-
-  .planner-card {
-    width: 100%;
-    padding-inline: 0;
-  }
 }
 
-
-/* ---------- 640px and below: phones ---------- */
 @media (max-width: 640px) {
 
-  /* header: logo + compact CEO card + menu button on ONE row */
   .logo {
     width: 4.5rem;
   }
@@ -493,7 +423,6 @@
     width: 1rem;
   }
 
-  /* home: intro */
   .Intro-card {
     padding-top: 3rem;
   }
@@ -512,7 +441,6 @@
     max-width: none;
   }
 
-  /* home: projects */
   .Projects .project-grid {
     margin-top: 1.5rem;
     margin-bottom: 3rem;
@@ -523,7 +451,6 @@
     gap: 0.25rem;
   }
 
-  /* home: skills */
   .skill-intro > p {
     font-size: 1.1rem;
   }
@@ -558,55 +485,36 @@
     font-size: 1.75rem;
     margin-right: 0.25rem;
   }
-  .education-grid{
-    grid-template-columns: 1fr;
-  }
 
-  /* about hero on phones: the two stats go in a single column */
   .about-hero-stats {
     grid-template-columns: 1fr;
   }
 
-  .education-grid > div {
-    min-height: 0;
-    padding: 1.5rem 1.25rem;
-  }
-  .education h2{
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  /* forms: 16px stops iOS Safari zooming into the field */
   .field input,
-  .field textarea,
-  .field .planner-input,
-  .field .planner-select {
+.field textarea {
     font-size: 16px;
+}
+
+  .footer-logo {
+    width: 6.5rem;
   }
 
-  .field .planner-select {
-    min-width: 0;
-  }
-
-  /* planner */
-  .planner-title {
-    font-size: clamp(2.25rem, 10vw, 3rem);
-    padding-top: 2rem;
-  }
-
-  .task-item {
-    padding: 0.75rem;
-  }
-
-  /* footer */
-  .footer-content {
-    gap: 1rem;
+  .footer-links {
+    gap: 0.75rem;
+    font-size: 0.9rem;
   }
 }
 
-
-/* ---------- 400px and below: small phones ---------- */
 @media (max-width: 400px) {
+  .footer-logo {
+    width: 5rem;
+  }
+
+  .footer-links {
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+
   .logo {
     width: 4rem;
   }
@@ -617,8 +525,6 @@
   }
 }
 
-
-/* ---------- certificates: tablet keeps the two columns, just tighter ---------- */
 @media (max-width: 900px) {
   .certicate {
     --step: 11px;
@@ -629,8 +535,6 @@
   }
 }
 
-
-/* ---------- certificates on phones: one list, heading and intro stacked ---------- */
 @media (max-width: 640px) {
   .certicate {
     width: auto;
@@ -670,9 +574,6 @@
   }
 }
 
-
-/* ---------- projects page: tablet + phone ----------
-   hero order: heading, intro text, stats (one per row), filter. One project per row. */
 @media (max-width: 900px) {
   .projects-hero {
     grid-template-columns: 1fr;
@@ -727,14 +628,11 @@
   }
 }
 
-
-/* ---------- home page: tablet + phone ---------- */
 @media (max-width: 1024px) {
   .Projects > .line-wrap > h2 {
     font-size: clamp(3rem, 12vw, 6.5rem);
   }
 
-  /* project cards stack: the image wrapper takes the old image's place */
   .project-img {
     grid-area: img;
     height: auto;
@@ -743,7 +641,7 @@
 }
 
 @media (max-width: 900px) {
-  /* heading first, paragraph underneath */
+
   .hero-texts {
     grid-template-columns: 1fr;
     row-gap: 1.5rem;
@@ -764,13 +662,10 @@
     padding-top: 2.5rem;
   }
 
-  /* the call-to-action buttons are hidden on phones */
   .hero-cta {
     display: none;
   }
 
-  /* phones: no scroll effect. The whole hero fits the screen: heading on top,
-     the image fills the width (line 1 -> line 5) and the rest of the height */
   .hero .line-wrap {
     display: flex;
     flex-direction: column;
@@ -804,7 +699,6 @@
     display: none;
   }
 
-  /* intro stats: one per row, lines between them */
   .intro-stat {
     width: auto;
     grid-template-columns: 1fr;
@@ -820,5 +714,16 @@
 @media (max-width: 400px) {
   .hero h1 {
     font-size: clamp(3rem, 18vw, 4.5rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .legal {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+
+  .legal-toc {
+    position: static;
   }
 }

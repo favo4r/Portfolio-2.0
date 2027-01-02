@@ -1,25 +1,15 @@
-/* ============ PROJECTS PAGE ============
-  Everything is tied to the background lines
-  (3.75% | 27.75% | 50.25% | 72.225% | 96.225% of the page width):
-    heading ............ starts at line 1
-    stats .............. column 1 (line 1 -> 2) and column 2 (line 2 -> 3)
-    intro text ......... starts at line 3, runs across columns 3 + 4
-    project grid ....... two columns: line 1 -> 3 and line 3 -> 5 (small gap centred on line 3)
-  Nothing goes past line 1 on the left or line 5 on the right. */
-
 .projects-hero,
 .projects{
-  --pj-pad: clamp(0.5rem, 0.8vw, 1rem);       /* small gap between a line and the text next to it */
+  --pj-pad: clamp(0.5rem, 0.8vw, 1rem);
   --dot: 6px;
   --step: clamp(11px, 1.1vw, 17px);
-  width: 92.475%;                              /* line 1 -> line 5 */
+  width: 92.475%;
   margin-left: 3.75%;
 }
 
-/* ---------- hero ---------- */
 .projects-hero{
   display: grid;
-  grid-template-columns: 24fr 22.5fr 45.975fr; /* columns 1, 2 and 3+4 */
+  grid-template-columns: 24fr 22.5fr 45.975fr;
   align-items: start;
   padding-top: clamp(2rem, 5vw, 5rem);
 }
@@ -29,13 +19,12 @@
   padding-left: var(--pj-pad);
   font-family: var(--display-font);
   font-weight: 700;
-  font-size: clamp(2.5rem, 13vw, 12rem);       /* same size as the home and About headings */
+  font-size: clamp(2.5rem, 13vw, 12rem);
   line-height: 0.9;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
-/* stats: one per background column, divider stops at line 3 */
 .ph-stats{
   grid-column: 1 / 3;
   display: grid;
@@ -48,7 +37,7 @@
   flex-direction: column;
   padding: calc(var(--dot) + clamp(1.75rem, 3.3vw, 4rem)) 0 clamp(1rem, 1.5vw, 1.75rem) var(--pj-pad);
 }
-/* indicator dots above each stat (the dark one is this stat's position) */
+
 .ph-stat::before{
   content: "";
   position: absolute;
@@ -82,7 +71,6 @@
   color: var(--line);
 }
 
-/* intro text: starts at line 3 */
 .ph-text{
   grid-column: 3;
   padding: 0 var(--pj-pad);
@@ -103,7 +91,6 @@
   letter-spacing: -0.02em;
 }
 
-/* filter buttons: small pills, then a line across the full width */
 .project-filter{
   grid-column: 1 / -1;
   display: flex;
@@ -133,14 +120,12 @@
   color: var(--bone-faint);
 }
 
-/* ---------- project grid ---------- */
 .projects{
   margin-bottom: clamp(3rem, 6vw, 7rem);
 }
 .work-grid{
   display: grid;
-  /* 46.5 : 45.975 are the widths of line 1 -> 3 and line 3 -> 5, expressed against this block;
-     the 11px gap is centred on line 3 */
+
   grid-template-columns: calc(50.284% - 5.5px) calc(49.716% - 5.5px);
   column-gap: 11px;
 }
@@ -187,7 +172,6 @@
 }
 .work-meta p:empty{ display: none; }
 
-/* arrow link; its ::after stretches over the whole card so the entire card is clickable */
 .work-link{
   display: inline-flex;
   flex-shrink: 0;
